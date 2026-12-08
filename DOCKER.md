@@ -43,7 +43,7 @@ docker compose logs --tail=100 grid
 curl -fsS http://127.0.0.1:6000/api/health
 ```
 
-The health endpoint should report `"status":"ok"`, `"runtime":"node-sqlite"`, and release `docker-2026-09-19-1`. It tests the app and database, not the availability of third-party providers. Docker uses this endpoint for its health check. Health status alone does not restart a running-but-unhealthy container; `restart: unless-stopped` restarts exited processes.
+The health endpoint should report `"status":"ok"`, `"runtime":"node-sqlite"`, and the deployed app version in `release` (for example, `"release":"0.2.0"`). It tests the app and database, not the availability of third-party providers. Docker uses this endpoint for its health check. Health status alone does not restart a running-but-unhealthy container; `restart: unless-stopped` restarts exited processes.
 
 The image uses a multi-stage build and a pinned Node version. Only the production output and its required runtime packages are copied into the final image. The package lock and seven-day dependency release-age policy are preserved.
 
