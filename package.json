@@ -1,6 +1,6 @@
 {
   "name": "netherlands-grid-explorer",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "engines": {
     "node": ">=22.13.0"
@@ -15,7 +15,7 @@
     "test": "node --experimental-strip-types --test tests/domain.test.mjs",
     "typecheck": "tsc --noEmit",
     "build:docker": "GRID_SELF_HOSTED=1 node node_modules/vinext/dist/cli.js build",
-    "test:all": "node --experimental-transform-types --test tests/*.test.mjs"
+    "test:all": "node --experimental-strip-types --test tests/*.test.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

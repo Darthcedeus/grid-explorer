@@ -32,7 +32,14 @@ export class SqliteArchive {
  close(){this.connection.close();}
 }
 class ArchiveStatement {
- constructor(private db:SqliteArchive,private sql:string,private values:SQLInputValue[]=[]){ }
+ private readonly db: SqliteArchive;
+ private readonly sql: string;
+ private readonly values: SQLInputValue[];
+ constructor(db: SqliteArchive, sql: string, values: SQLInputValue[] = []) {
+  this.db = db;
+  this.sql = sql;
+  this.values = values;
+ }
  bind(...values:SQLInputValue[]){return new ArchiveStatement(this.db,this.sql,values);}
  async first<T=Record<string,unknown>>(column?:string):Promise<T|null>{
   const row=this.db.connection.prepare(this.sql).get(...this.values);
